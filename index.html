@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSSPETA</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fde2e4, #fadadd, #fbcfe8);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* LOCK SCREEN */
+.lock {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    z-index: 2;
+}
+
+.lock h2 {
+    color: #b03060;
+    margin-bottom: 15px;
+}
+
+.lock input {
+    padding: 10px;
+    width: 200px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+.lock button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #ff5c8a;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.lock p {
+    color: red;
+    display: none;
+    margin-top: 10px;
+}
+
+/* LETTER */
+.letter {
+    background: white;
+    max-width: 800px;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 1;
+    display: none;
+}
+
+h1 {
+    text-align: center;
+    color: #b03060;
+    margin-bottom: 30px;
+    animation: glow 2s infinite alternate;
+}
+
+.content {
+    white-space: pre-wrap;
+    color: #333;
+    line-height: 1.7;
+    font-size: 1.05em;
+}
+
+.signature {
+    margin-top: 40px;
+    font-weight: bold;
+    color: #b03060;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px #ff9eb3; }
+    to { text-shadow: 0 0 15px #ff5c8a; }
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    color: #ff5c8a;
+    opacity: 0.6;
+    animation: floatUp linear infinite;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 0.8; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD LOCK -->
+<div class="lock" id="lockBox">
+    <h2>🔒 This letter is locked</h2>
+    <input type="password" id="password" placeholder="Enter password">
+    <br>
+    <button id="unlockBtn">Unlock</button>
+    <p id="error">Wrong password</p>
+</div>
+
+<!-- LETTER -->
+<div class="letter" id="letterBox">
+    <h1>Hello!</h1>
+    <div class="content" id="text"></div>
+    <div class="signature">
+        With sincerity,<br>
+        Your Admirer MJ
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+var PASSWORD = "emjuys";
+
+var letterText =
+"Dear You hehe,\n\n" +
+"I just wanted you to let you know that I really find you attractive and cute the moment I saw you in person. It’s embarrassing to admit, but when I chatted you for the first time, my heart was pounding so fast that I couldn’t even stop thinking about it.\n\n" +
+"I like you. Remember when I told you I saw you during the awarding on Thursday? The moment I saw you there, I thought maybe it was love at first sight — weird right?\n\n" +
+"When you accepted my friend request, I wanted to message you but didn’t have the courage. Until December, that’s when I finally did.\n\n" +
+"What I admire most about you is everything — especially your kindness. Can I court you? I’m willing to give you my attention, support you, and wait if you’re not ready.\n\n" +
+"No matter the outcome, I want you to know that you’re worth the risk.\n\n" +
+"Thank you for reading this and for letting me be honest with my feelings.";
+
+var lockBox = document.getElementById("lockBox");
+var letterBox = document.getElementById("letterBox");
+var passwordInput = document.getElementById("password");
+var unlockBtn = document.getElementById("unlockBtn");
+var errorText = document.getElementById("error");
+var textBox = document.getElementById("text");
+var i = 0;
+
+unlockBtn.addEventListener("click", unlock);
+passwordInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") unlock();
+});
+
+function unlock() {
+    if (passwordInput.value.trim() === PASSWORD) {
+        lockBox.style.display = "none";
+        letterBox.style.display = "block";
+        typeText();
+    } else {
+        errorText.style.display = "block";
+    }
+}
+
+function typeText() {
+    if (i < letterText.length) {
+        textBox.textContent += letterText.charAt(i);
+        i++;
+        setTimeout(typeText, 25);
+    }
+}
+
+// hearts
+for (var h = 0; h < 25; h++) {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 18) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+}
+
+});
+</script>
+
+</body>
+</html>
